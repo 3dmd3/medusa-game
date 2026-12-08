@@ -1,0 +1,61 @@
+/* MEDUSA GAME — Hero Portrait & HUD Visual Layer Styles */
+
+@keyframes medusa-hud-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes medusa-hud-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.medusa-hud-ring-slow {
+  animation: medusa-hud-orbit 48s linear infinite;
+  will-change: transform;
+}
+
+.medusa-hud-ring-reverse {
+  animation: medusa-hud-orbit-reverse 64s linear infinite;
+  will-change: transform;
+}
+
+/* Smooth organic edge mask so the portrait melts into --bg-primary */
+.medusa-portrait-mask {
+  mask-image: radial-gradient(
+    ellipse 74% 82% at 50% 45%,
+    #000000 54%,
+    rgba(0, 0, 0, 0.78) 72%,
+    rgba(0, 0, 0, 0) 98%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 74% 82% at 50% 45%,
+    #000000 54%,
+    rgba(0, 0, 0, 0.78) 72%,
+    rgba(0, 0, 0, 0) 98%
+  );
+}
+
+/* Edge scrim adapting cleanly to both Night (#090A0F) and Day (#F5F6FA) */
+.medusa-portrait-vignette {
+  background:
+    linear-gradient(to top, var(--bg-primary) 2%, transparent 32%),
+    linear-gradient(to bottom, var(--bg-primary) 0%, transparent 18%),
+    linear-gradient(to left, var(--bg-primary) 0%, transparent 20%),
+    linear-gradient(to right, var(--bg-primary) 0%, transparent 20%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medusa-hud-ring-slow,
+  .medusa-hud-ring-reverse {
+    animation: none !important;
+  }
+}

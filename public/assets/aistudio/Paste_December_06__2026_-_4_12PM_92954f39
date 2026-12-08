@@ -1,0 +1,1332 @@
+# MASTER DEVELOPMENT PROMPT — MEDUSA GAME
+## Professional Persian Wholesale Gaming & Computer Accessories Store
+
+Act as an expert Senior Frontend Developer, React Architect, UI/UX Designer, and E-Commerce Product Engineer.
+
+Your task is to design and develop a complete, professional, production-ready, fully functional Persian e-commerce web application named:
+
+**MEDUSA GAME | مدوسا گیم**
+
+I have uploaded three visual reference images. Carefully analyze all three images before starting the implementation.
+
+Use them as visual inspiration to create a cohesive, premium, modern gaming accessories store. Combine their strongest design characteristics while creating a unique visual identity for MEDUSA GAME.
+
+IMPORTANT: This is not a static UI mockup. Build a working application with functional product search, product categories, expandable product catalog, wholesale invoice generation, financial calculations, product management, and persistent local data.
+
+The finished website must be entirely Persian (Farsi), with full RTL support.
+
+---
+
+# 1. TECHNOLOGY STACK AND PROJECT ARCHITECTURE
+
+Use the following technologies:
+
+- React 18+
+- Vite
+- JavaScript ES6+
+- Tailwind CSS
+- Lucide React icons
+- LocalStorage
+- CSS Grid and Flexbox
+
+Technical requirements:
+
+- 100% client-side static architecture.
+- No backend server.
+- No SSR.
+- No external database.
+- No paid third-party services.
+- No dependency on Google AI Studio runtime.
+- No external API required for core functionality.
+- No API keys.
+- No unnecessary packages.
+
+Use a clean, modular, reusable component-based architecture.
+
+Recommended project structure:
+
+```text
+medusa-game/
+│
+├── public/
+│   ├── images/
+│   └── _redirects
+│
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── Header.jsx
+│   │   ├── Hero.jsx
+│   │   ├── CategoryFilter.jsx
+│   │   ├── CategoryCard.jsx
+│   │   ├── ProductCard.jsx
+│   │   ├── ProductGrid.jsx
+│   │   ├── SearchBar.jsx
+│   │   ├── InvoiceDrawer.jsx
+│   │   ├── InvoiceTable.jsx
+│   │   ├── InvoiceSummary.jsx
+│   │   ├── ProductManagement.jsx
+│   │   ├── Dashboard.jsx
+│   │   ├── Footer.jsx
+│   │   └── Toast.jsx
+│   │
+│   ├── data/
+│   │   └── products.js
+│   │
+│   ├── hooks/
+│   │   └── useLocalStorage.js
+│   │
+│   ├── utils/
+│   │   ├── formatPrice.js
+│   │   ├── invoiceCalculations.js
+│   │   └── formatDate.js
+│   │
+│   ├── styles/
+│   │   └── index.css
+│   │
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── index.html
+├── package.json
+├── vite.config.js
+├── tailwind.config.js
+├── postcss.config.js
+├── .gitignore
+└── README.md
+```
+
+You may adjust this structure if required, but maintain clean separation of components, data, utilities, and application logic.
+
+---
+
+# 2. STRICT PERSIAN LANGUAGE REQUIREMENT
+
+THIS IS A MANDATORY REQUIREMENT.
+
+The entire website must be a professionally localized Persian e-commerce platform.
+
+Do not create an English website with a few Persian labels.
+
+The complete user-facing interface must be in Persian.
+
+### Document Configuration
+
+Set:
+
+```html
+<html lang="fa" dir="rtl">
+```
+
+Use Vazirmatn from Google Fonts.
+
+Apply RTL direction consistently throughout the application.
+
+### All User-Facing Text Must Be Persian
+
+This includes:
+
+- Header and navigation.
+- Homepage.
+- Product categories.
+- Product names and descriptions.
+- Product search.
+- Product cards.
+- Product details.
+- Prices and stock labels.
+- Invoice builder.
+- Customer information forms.
+- Discount forms.
+- Shipping information.
+- Product management.
+- Administration dashboard.
+- Invoice history.
+- Notifications.
+- Confirmation dialogs.
+- Error messages.
+- Empty states.
+- Loading messages.
+- Printable invoices.
+- Footer.
+
+### Required Persian Interface Labels
+
+Use professional Persian wording.
+
+| English Reference | Required Persian UI |
+|---|---|
+| Home | خانه |
+| Products | محصولات |
+| Categories | دسته‌بندی‌ها |
+| Search | جست‌وجوی محصولات |
+| All Products | مشاهده تمام محصولات |
+| Add to Invoice | افزودن به فاکتور |
+| Invoice | پیش‌فاکتور |
+| Customer Name | نام خریدار |
+| Store Name | نام فروشگاه |
+| Phone Number | شماره تماس |
+| Product Code | کد کالا |
+| Quantity | تعداد |
+| Unit Price | قیمت واحد |
+| Subtotal | جمع کل |
+| Discount | تخفیف |
+| Shipping Cost | هزینه ارسال |
+| Final Total | مبلغ قابل پرداخت |
+| Save Invoice | ذخیره فاکتور |
+| Print Invoice | چاپ فاکتور |
+| Clear Invoice | پاک کردن فاکتور |
+| Available | موجود |
+| Out of Stock | ناموجود |
+| Product Management | مدیریت محصولات |
+| Sales Dashboard | داشبورد فروش |
+| Edit Product | ویرایش محصول |
+| Delete Product | حذف محصول |
+| Add Product | افزودن محصول |
+
+The only permitted English text in the user interface is:
+
+- MEDUSA GAME brand name.
+- Product model codes.
+- Necessary technical product identifiers.
+- Product names where the English model name is an actual part of the product identity.
+
+Do not display English navigation labels, generic buttons, form placeholders, error messages, or dashboard labels.
+
+### Persian Numbers and Currency
+
+- Display all financial amounts in تومان.
+- Use Persian digits in the visible interface.
+- Format numbers with readable thousand separators.
+- Use Persian date formatting and the Jalali calendar.
+- Keep internal financial calculations as JavaScript numeric values.
+- Preserve product codes and technical identifiers in their original format.
+- Ensure accurate financial calculations regardless of how numbers are displayed.
+
+The entire website, including the print version of invoices, must preserve correct Persian typography and RTL alignment.
+
+---
+
+# 3. BRAND IDENTITY AND VISUAL DESIGN
+
+Brand name:
+
+**MEDUSA GAME**
+
+Persian name:
+
+**مدوسا گیم**
+
+Business type:
+
+Wholesale gaming accessories, computer peripherals, and small electronic accessories commonly sold in Tehran's Bazaar-e-Labaf.
+
+Design direction:
+
+**Premium Dark Gaming E-Commerce**
+
+Study the uploaded reference images carefully.
+
+Use:
+
+- Reference image 1 for inspiration regarding the product catalog, filters, product cards, and detailed product presentation.
+- Reference image 2 for inspiration regarding the hero banner, homepage structure, category section, and featured products.
+- Reference image 3 for inspiration regarding premium product photography and product presentation.
+
+Create one consistent visual identity rather than three separate design styles.
+
+### Color Palette
+
+Use the following color system:
+
+| Element | Color |
+|---|---|
+| Main Background | #090A0F |
+| Secondary Background | #0E1018 |
+| Product Cards | #12141D |
+| Elevated Cards | #191D29 |
+| Borders | #1F2433 |
+| Primary Accent | #3B82F6 |
+| Secondary Accent | #8B5CF6 |
+| Primary Text | #F5F7FF |
+| Secondary Text | #9299AA |
+| Success | #22C55E |
+| Danger | #EF4444 |
+
+Use subtle electric blue and purple ambient lighting.
+
+Avoid excessive gradients and exaggerated glow effects.
+
+Product images must remain the visual focus.
+
+### Typography
+
+- Use Vazirmatn.
+- Use consistent typography scale.
+- Make prices prominent.
+- Use readable Persian labels.
+- Maintain proper spacing and alignment.
+
+### Overall Design Characteristics
+
+The website should feel:
+
+- Premium.
+- Professional.
+- Modern.
+- Technological.
+- Trustworthy.
+- Suitable for wholesale customers.
+- Easy to use for repeated daily sales.
+
+---
+
+# 4. HEADER AND NAVIGATION
+
+Create a professional sticky header.
+
+### Header Elements
+
+Right side:
+
+- MEDUSA GAME logo.
+- Navigation menu.
+
+Center:
+
+- Large product search bar.
+
+Left side:
+
+- Invoice button.
+- Invoice quantity badge.
+- Current invoice total.
+- Management panel access.
+
+### Persian Navigation
+
+Use:
+
+- خانه
+- محصولات
+- دسته‌بندی‌ها
+- پرفروش‌ها
+- صدور فاکتور
+- مدیریت فروشگاه
+
+The navigation must smoothly scroll to relevant sections.
+
+### Live Search
+
+Implement a functional real-time search bar.
+
+Search products by:
+
+- Persian product name.
+- English product name.
+- Product model code.
+- Category name.
+
+Search requirements:
+
+- Filter while typing.
+- Display matching results immediately.
+- Support Persian and English search terms.
+- Handle Arabic and Persian character differences where possible.
+- Show a clear search button.
+- Show a clear search results panel.
+- Allow selecting a result.
+- Scroll to the selected product or open its detail view.
+- Display a Persian empty-state message when no results are available.
+
+Keep the header sticky during scrolling.
+
+On mobile, use a compact responsive navigation and expandable search interface.
+
+---
+
+# 5. HERO SECTION
+
+Design a large, visually impressive gaming-themed hero section.
+
+Main headline:
+
+**مدوسا گیم**
+
+Supporting headline:
+
+**پخش عمده لوازم جانبی گیمینگ و کامپیوتر**
+
+Description:
+
+"تنوع محصولات دیجیتال و گیمینگ، قیمت مناسب عمده و سفارش سریع."
+
+Visual composition:
+
+- Deep dark background.
+- Large, high-quality gaming controller or gaming headset image.
+- Dramatic spotlight behind the product.
+- Blue and purple lighting.
+- Modern geometric elements.
+- Subtle background textures.
+- Smooth entrance animations.
+
+Display three information badges:
+
+1. پخش مستقیم بازار لباف
+2. ارسال به سراسر کشور
+3. قیمت ویژه همکاری و عمده
+
+Primary CTA:
+
+**مشاهده محصولات**
+
+Clicking this button must smoothly scroll to the catalog.
+
+Secondary CTA:
+
+**ساخت فاکتور**
+
+Clicking this button must open the invoice builder.
+
+The hero section must be fully responsive.
+
+---
+
+# 6. PRODUCT CATEGORIES
+
+Create a professional product category section.
+
+Use the following categories:
+
+1. دسته بازی
+2. موس و موس‌پد
+3. کیبورد
+4. اسپیکر کوچک
+5. کابل و اتصالات
+6. تبدیل و رابط
+7. هدست و هدفون
+8. لوازم جانبی کامپیوتر
+9. تجهیزات گیمینگ
+10. لوازم جانبی کنسول
+
+Each category card must contain:
+
+- Relevant product image.
+- Persian category title.
+- Relevant Lucide icon where appropriate.
+- Hover interaction.
+- Functional category selection.
+
+Clicking a category must filter the product catalog.
+
+Only display relevant products.
+
+Strictly exclude:
+
+- Action figures.
+- Figurines.
+- Collectible toys.
+- Character collectibles.
+- Decorative gaming collectibles.
+
+The store must focus exclusively on practical gaming and technology accessories.
+
+---
+
+# 7. PRODUCT CATALOG AND EXPANDABLE GRID
+
+Create a premium product section.
+
+Main title:
+
+**محصولات مدوسا گیم**
+
+Subtitle:
+
+"منتخب محصولات پرفروش و کاربردی بازار لوازم جانبی"
+
+### Category Filter Bar
+
+Include these functional filters:
+
+- همه محصولات
+- دسته بازی
+- موس و کیبورد
+- اسپیکر کوچک
+- کابل و مبدل
+- هدست
+- سایر لوازم جانبی
+
+All filters must be fully functional.
+
+### Initial Product Display
+
+Initially display exactly 8 featured products.
+
+Desktop:
+
+- Four columns.
+
+Tablet:
+
+- Two or three columns depending on screen width.
+
+Mobile:
+
+- Two columns.
+
+### Expandable Product Grid
+
+This is a critical design requirement.
+
+Immediately below the initial product grid, create an attractive expansion card featuring:
+
+- Large + icon.
+- Text: مشاهده تمام محصولات
+- Supporting text: مشاهده کاتالوگ کامل مدوسا گیم.
+
+When clicked:
+
+1. Smoothly expand the product grid.
+2. Reveal all remaining products.
+3. Display at least 20 unique products in total.
+4. Change the expansion card into a collapse button.
+5. Allow returning to the initial 8 featured products.
+
+Use smooth transitions.
+
+Do not navigate to another page.
+
+When a search or category filter is active, display all matching results regardless of the initial 8-product limit.
+
+If there are no matching products, display a proper Persian empty state.
+
+---
+
+# 8. PRODUCT CARD DESIGN
+
+Each product card must contain:
+
+- Product image.
+- Product name.
+- Product model code.
+- Wholesale price.
+- Stock status badge.
+- Quantity selector.
+- Add to invoice button.
+- Product details action.
+
+Example card:
+
+```text
+اسپیکر رومیزی USB
+
+کد کالا: MG-SP-001
+
+قیمت عمده:
+۴۵۰,۰۰۰ تومان
+
+وضعیت: موجود
+
+[-] ۱ [+]
+
+[افزودن به فاکتور]
+```
+
+### Quantity Selector
+
+Each card must have:
+
+- Plus button.
+- Minus button.
+- Editable quantity input.
+
+Prevent zero or negative quantities.
+
+Prevent adding unavailable products.
+
+### Add to Invoice Interaction
+
+When the user clicks "افزودن به فاکتور":
+
+- Add the selected quantity to the invoice.
+- If the same product already exists, increase its quantity.
+- Update the invoice badge immediately.
+- Update the invoice total immediately.
+- Display a Persian success notification.
+
+Prevent duplicate product rows.
+
+---
+
+# 9. CENTRALIZED PRODUCT DATABASE
+
+Create:
+
+`src/data/products.js`
+
+Store product information in a centralized array.
+
+Use the following schema:
+
+```js
+{
+  id: 1,
+  code: "MG-GP-001",
+  name: "دسته بازی بی‌سیم",
+  englishName: "Wireless Game Controller",
+  category: "دسته بازی",
+  price: 1250000,
+  stock: 25,
+  stockStatus: "موجود",
+  minOrderQty: 1,
+  featured: true,
+  image: "IMAGE_URL",
+  description: "توضیحات محصول",
+  specifications: []
+}
+```
+
+Create at least 24 unique sample products.
+
+Suggested catalog:
+
+1. دسته بازی PS4
+2. دسته بازی PS5
+3. دسته بازی کامپیوتر USB
+4. دسته بازی بی‌سیم
+5. موس گیمینگ سیمی
+6. موس بی‌سیم
+7. موس RGB
+8. کیبورد گیمینگ
+9. کیبورد مکانیکال
+10. اسپیکر رومیزی USB
+11. اسپیکر کوچک بلوتوثی
+12. اسپیکر دسکتاپ
+13. هدست گیمینگ
+14. هدفون سیمی
+15. ماوس‌پد گیمینگ
+16. کابل HDMI
+17. کابل Type-C
+18. کابل شارژ سریع
+19. کابل USB
+20. تبدیل OTG
+21. هاب USB
+22. دانگل بلوتوث
+23. دانگل وای‌فای
+24. فن USB
+
+Each product must have:
+
+- Unique ID.
+- Unique code.
+- Persian name.
+- Category.
+- Demo wholesale price in Toman.
+- Stock quantity.
+- Relevant image.
+- Description.
+
+Prices must be editable sample values.
+
+All products must be manageable through the administration panel.
+
+Keep images and prices centralized so they can be easily replaced.
+
+---
+
+# 10. PRODUCT IMAGES
+
+Use high-quality public images from:
+
+`images.unsplash.com`
+
+Select relevant images for:
+
+- Gaming controllers.
+- Gaming mice.
+- Computer keyboards.
+- Compact speakers.
+- Gaming headsets.
+- Computer cables.
+- Mousepads.
+- Gaming accessories.
+
+Requirements:
+
+- Use different relevant images for different product types.
+- Avoid repeating unrelated product images.
+- Use consistent image aspect ratios.
+- Use object-fit: contain where appropriate.
+- Maintain premium presentation.
+- Add image loading and error handling.
+- Show a fallback image if the original image cannot load.
+
+Do not use random or unstable image APIs.
+
+Do not require image API keys.
+
+Keep the image URLs inside the centralized product database.
+
+I will replace these placeholder images later with actual product photography.
+
+---
+
+# 11. PRODUCT DETAILS
+
+Clicking a product should open a professional product detail modal or dedicated detail view.
+
+Show:
+
+- Main product image.
+- Product name.
+- Model code.
+- Category.
+- Price.
+- Stock status.
+- Description.
+- Technical specifications.
+- Quantity selector.
+- Add to invoice button.
+
+All labels must be Persian.
+
+Product specifications should be editable.
+
+Do not invent definitive technical specifications for products without known specifications. Sample data must be clearly editable.
+
+---
+
+# 12. WHOLESALE INVOICE BUILDER
+
+This is the most important business feature.
+
+Build a comprehensive, fully functional wholesale invoice system.
+
+The invoice builder must be accessible from:
+
+- Header invoice button.
+- Product cards.
+- Hero CTA.
+- Main navigation.
+
+Use a premium slide-over drawer or large responsive modal.
+
+On mobile, use a full-screen invoice interface.
+
+This should feel like a practical wholesale POS system rather than an ordinary shopping cart.
+
+### Invoice Header
+
+Display:
+
+**پیش‌فاکتور فروش | MEDUSA GAME**
+
+Include:
+
+- Automatically generated invoice number.
+- Invoice date.
+- Customer name.
+- Store name.
+- Customer phone number.
+
+### Invoice Table
+
+Create the following columns:
+
+| Column | Persian Label |
+|---|---|
+| Row | ردیف |
+| Product | نام کالا |
+| Code | کد کالا |
+| Quantity | تعداد |
+| Unit Price | قیمت واحد |
+| Line Total | قیمت کل |
+| Actions | عملیات |
+
+The invoice table must be interactive.
+
+### Quantity Controls
+
+For each item:
+
+- Increase quantity.
+- Decrease quantity.
+- Enter exact quantity.
+- Remove item.
+
+Recalculate totals immediately.
+
+Prevent invalid quantities.
+
+If stock management is enabled, prevent quantities from exceeding the available stock and show a useful Persian warning.
+
+### Customer Information
+
+Create optional input fields:
+
+- نام خریدار
+- نام فروشگاه
+- شماره تماس
+- توضیحات فاکتور
+
+### Wholesale Discount
+
+Implement two discount modes:
+
+1. Fixed amount discount.
+2. Percentage discount.
+
+Persian labels:
+
+- تخفیف مبلغی
+- تخفیف درصدی
+
+Discounts must be fully functional.
+
+Validate all entered values.
+
+Prevent discounts from exceeding the subtotal.
+
+### Shipping Cost
+
+Create an editable field:
+
+**هزینه ارسال**
+
+Shipping must be included in the final payable total.
+
+### Financial Summary
+
+Display:
+
+- تعداد کل اقلام
+- جمع مبلغ محصولات
+- تخفیف
+- هزینه ارسال
+- مبلغ قابل پرداخت
+
+Use this calculation:
+
+```js
+subtotal = sum(quantity * unitPrice);
+
+discount =
+  fixedDiscount
+  OR
+  subtotal * percentageDiscount / 100;
+
+finalTotal = Math.max(0, subtotal - discount) + shippingCost;
+```
+
+Apply integer rounding to calculated Toman values.
+
+All calculations must update immediately when quantities, prices, discounts, or shipping costs change.
+
+Ensure calculations are accurate and prevent invalid numbers.
+
+### Invoice Actions
+
+Include:
+
+1. ذخیره فاکتور
+2. چاپ فاکتور
+3. پاک کردن فاکتور
+4. فاکتور جدید
+5. بستن پنجره
+
+Clear Invoice must display a Persian confirmation dialog.
+
+Save Invoice must persist the current invoice and all customer information.
+
+Do not make any of these buttons decorative or non-functional.
+
+---
+
+# 13. LIVE INVOICE CART AND TOTAL
+
+Create a floating invoice shortcut or a prominent header invoice button.
+
+Display:
+
+- Invoice icon.
+- Total quantity of selected products.
+- Current invoice total.
+
+Example:
+
+```text
+فاکتور من
+
+۵ قلم
+
+۲,۸۵۰,۰۰۰ تومان
+```
+
+The item count must represent the sum of all product quantities, not the number of unique rows.
+
+Update the badge and total whenever the invoice changes.
+
+Clicking the button must open the invoice builder.
+
+On mobile, ensure the button remains accessible without blocking important content.
+
+---
+
+# 14. PRINTABLE PERSIAN WHOLESALE INVOICE
+
+Create a separate print-friendly invoice template.
+
+Printing must generate a formal A4 invoice.
+
+All invoice content must be Persian and RTL.
+
+Include:
+
+- MEDUSA GAME logo.
+- مدوسا گیم.
+- عنوان فاکتور فروش.
+- شماره فاکتور.
+- تاریخ شمسی.
+- مشخصات خریدار.
+- نام فروشگاه.
+- شماره تماس.
+- جدول محصولات.
+- کد کالا.
+- تعداد.
+- قیمت واحد.
+- مبلغ ردیف.
+- جمع کل.
+- تخفیف.
+- هزینه ارسال.
+- مبلغ قابل پرداخت.
+- توضیحات.
+- محل امضا.
+
+### Print CSS
+
+Implement:
+
+`@media print`
+
+Requirements:
+
+- White background.
+- Black text.
+- No dark website background.
+- No navigation menu.
+- No buttons.
+- No modal overlays.
+- No unnecessary decorative elements.
+- A4 page configuration.
+- Proper margins.
+- Correct Persian RTL alignment.
+- Readable Persian typography.
+- Avoid splitting individual invoice rows across pages where possible.
+
+Use the browser's native print dialog to allow printing or saving as PDF.
+
+The printed document must contain the actual invoice data.
+
+---
+
+# 15. ADMINISTRATION PANEL AND PRODUCT MANAGEMENT
+
+Create a functional local administration interface.
+
+Provide access through:
+
+**مدیریت فروشگاه**
+
+Do not require external authentication services.
+
+This is a local administration panel for the initial static version, not a secure multi-user system.
+
+### Dashboard
+
+Show:
+
+- تعداد کل محصولات
+- محصولات موجود
+- محصولات ناموجود
+- تعداد فاکتورهای ثبت‌شده
+- مجموع فروش ثبت‌شده
+- آخرین فاکتورها
+
+Use simple, attractive summary cards.
+
+### Product Management
+
+Implement:
+
+- افزودن محصول
+- ویرایش محصول
+- حذف محصول
+- تغییر تصویر محصول
+- تغییر نام
+- تغییر کد کالا
+- تغییر دسته‌بندی
+- تغییر قیمت خرید
+- تغییر قیمت عمده فروش
+- تغییر موجودی
+- ثبت توضیحات
+- ثبت مشخصات فنی
+
+Create a functional product form.
+
+Validate required fields.
+
+Ensure changes are reflected in the product catalog and invoice system.
+
+### Category Management
+
+Support:
+
+- Adding categories.
+- Editing categories.
+- Deleting categories.
+
+Prevent accidental deletion of categories containing products without suitable confirmation or reassignment.
+
+### Invoice Management
+
+Display saved invoices.
+
+Support:
+
+- Viewing invoices.
+- Searching by invoice number.
+- Searching by customer name.
+- Editing saved invoices.
+- Deleting invoices with confirmation.
+- Reprinting saved invoices.
+
+### Sales Information
+
+Show total sales based on saved invoices.
+
+Avoid counting unsaved or draft invoices as completed sales.
+
+---
+
+# 16. LOCAL STORAGE AND DATA PERSISTENCE
+
+Use LocalStorage for the initial implementation.
+
+Persist:
+
+- Products.
+- Product categories.
+- Product prices.
+- Product stock.
+- Current invoice.
+- Customer information.
+- Discount values.
+- Shipping cost.
+- Saved invoices.
+- Store settings.
+
+Information must remain available after refreshing the browser.
+
+Use centralized storage utilities.
+
+Requirements:
+
+- Safe JSON parsing.
+- Fallback values.
+- Error handling.
+- Versioned storage keys.
+- No unnecessary repeated writes.
+
+Suggested keys:
+
+```js
+medusa_game_products_v1
+medusa_game_categories_v1
+medusa_game_invoice_v1
+medusa_game_saved_invoices_v1
+medusa_game_settings_v1
+```
+
+Include:
+
+- Export data as JSON.
+- Import and restore JSON data.
+- Validate imported data before replacing existing information.
+- Provide a confirmation dialog before restoring backup data.
+
+IMPORTANT:
+
+LocalStorage is only available to the same browser and device. Organize the code so that a database can be connected in the future without rewriting the entire application.
+
+---
+
+# 17. RESPONSIVE DESIGN
+
+The website must be fully responsive.
+
+### Desktop
+
+- Four product columns.
+- Full navigation.
+- Large hero.
+- Spacious product cards.
+- Professional invoice layout.
+
+### Tablet
+
+- Two or three product columns.
+- Responsive navigation.
+- Flexible category filters.
+
+### Mobile
+
+- Two product columns.
+- Compact navigation.
+- Expandable search.
+- Full-screen invoice.
+- Easy-to-use quantity selectors.
+- Stacked financial summary.
+- Touch-friendly buttons.
+- No unexpected horizontal overflow.
+
+Test at these viewport widths:
+
+- 360px
+- 390px
+- 430px
+- 768px
+- 1024px
+- 1440px
+
+Pay special attention to Persian RTL layout.
+
+Prevent overlapping text, buttons, cards, and navigation elements.
+
+---
+
+# 18. MICRO-INTERACTIONS AND USER EXPERIENCE
+
+Implement:
+
+- Smooth scrolling.
+- Smooth product grid expansion.
+- Product card hover effects.
+- Button hover and active states.
+- Success notifications.
+- Error notifications.
+- Empty invoice state.
+- Empty search state.
+- Loading states where appropriate.
+- Confirmation dialogs.
+- Clear selected category state.
+- Accessible focus states.
+- Keyboard-friendly actions.
+
+Use Lucide React for icons.
+
+Do not replace icons with random emojis.
+
+All interactive elements must have working event handlers.
+
+---
+
+# 19. PERFORMANCE AND CODE QUALITY
+
+Ensure:
+
+- Clean and modular code.
+- Reusable components.
+- No missing imports.
+- No broken references.
+- No unnecessary re-renders.
+- Stable React keys.
+- Correct state management.
+- Separated business logic.
+- Reusable invoice calculations.
+- Accurate financial calculations.
+- Image error handling.
+- No console errors.
+- No avoidable console warnings.
+
+Use proper React state management.
+
+Avoid oversized monolithic components.
+
+Avoid unnecessary direct DOM manipulation.
+
+Do not use fake interactions or visual-only buttons.
+
+---
+
+# 20. GITHUB AND CLOUDFLARE PAGES DEPLOYMENT
+
+The application must be deployable as a static website.
+
+### Vite Configuration
+
+Configure:
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  base: './'
+});
+```
+
+Use relative asset paths wherever appropriate.
+
+### Cloudflare Pages
+
+Create:
+
+`public/_redirects`
+
+With:
+
+```text
+/* /index.html 200
+```
+
+Recommended deployment settings:
+
+```text
+Framework: Vite
+Build command: npm run build
+Output directory: dist
+```
+
+### GitHub Pages
+
+Ensure static assets work with relative paths.
+
+Use a state-driven single-page interface instead of unnecessary server-dependent routing.
+
+Avoid unsupported backend routing.
+
+The project must work when hosted under a repository subpath.
+
+### Required Files
+
+Include:
+
+- package.json
+- index.html
+- vite.config.js
+- tailwind.config.js
+- postcss.config.js
+- .gitignore
+- README.md
+- public/_redirects
+
+Ensure the production build works.
+
+Create a detailed Persian README explaining:
+
+- نصب پروژه
+- اجرای محلی
+- ساخت نسخه نهایی
+- اتصال به GitHub
+- انتشار در Cloudflare Pages
+- انتشار در GitHub Pages
+- تغییر تصاویر محصولات
+- ویرایش قیمت‌ها
+- افزودن محصولات جدید
+- تهیه نسخه پشتیبان
+- بازیابی اطلاعات
+
+All user-facing documentation should be in Persian.
+
+---
+
+# 21. FINAL QUALITY ASSURANCE
+
+Before completing the project, perform these tests:
+
+1. Verify all images and fallback behavior.
+2. Test product category filtering.
+3. Test Persian live search.
+4. Test English product code search.
+5. Test the initial 8-product grid.
+6. Test the expandable full catalog.
+7. Test product quantity selectors.
+8. Test adding products to the invoice.
+9. Test increasing and decreasing quantities.
+10. Test exact quantity input.
+11. Test product removal.
+12. Test fixed discounts.
+13. Test percentage discounts.
+14. Test shipping calculations.
+15. Test final payable amounts.
+16. Test LocalStorage persistence after refresh.
+17. Test saving previous invoices.
+18. Test editing products.
+19. Test product stock management.
+20. Test JSON backup and restoration.
+21. Test A4 invoice printing.
+22. Test Persian fonts and RTL alignment.
+23. Test mobile and desktop layouts.
+24. Run npm run build.
+25. Fix all errors before delivery.
+
+Do not stop after describing the implementation.
+
+Actually create all project files and implement all features.
+
+Do not return only snippets.
+
+Do not leave critical functions unfinished.
+
+Do not ask me to manually assemble the code.
+
+If an implementation issue appears, debug and fix it.
+
+---
+
+# 22. FINAL PRODUCT REQUIREMENTS
+
+Deliver a complete and polished Persian wholesale gaming accessories store.
+
+The final application must include:
+
+- A distinctive MEDUSA GAME identity.
+- Full Persian interface.
+- Full RTL support.
+- Premium dark gaming design.
+- Three-reference-inspired visual direction.
+- Professional gaming hero banner.
+- Product categories.
+- Real-time product search.
+- At least 24 unique wholesale products.
+- Initial 8 featured products.
+- Functional + button to reveal the complete catalog.
+- Product detail views.
+- Quantity selectors.
+- Add-to-invoice functionality.
+- Fully interactive invoice builder.
+- Customer information.
+- Fixed and percentage discounts.
+- Shipping cost calculations.
+- Live financial totals.
+- Printable Persian A4 invoice.
+- Product management.
+- Invoice history.
+- Sales dashboard.
+- LocalStorage persistence.
+- JSON backup and restoration.
+- Mobile responsive design.
+- GitHub compatibility.
+- Cloudflare Pages compatibility.
+
+**BUSINESS PRIORITY:** Invoice creation, wholesale quantity management, and accurate financial calculations.
+
+**DESIGN PRIORITY:** Premium, modern, visually distinctive gaming accessories storefront.
+
+**LANGUAGE PRIORITY:** Every user-facing element must be Persian, including the administration panel, notifications, forms, invoice, and printable document.
+
+The final application must feel like a real professional Persian wholesale e-commerce system developed specifically for MEDUSA GAME and its Bazaar-e-Labaf product market.
+
+Build the entire application now. Do not provide a plan instead of implementation.

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MEDUSA GAME | مدوسا گیم — پخش عمده لوازم جانبی گیمینگ و کامپیوتر</title>
+    <meta
+      name="description"
+      content="فروشگاه تخصصی پخش عمده لوازم جانبی گیمینگ و کامپیوتر مدوسا گیم در بازار لباف تهران؛ سبد خرید عمده، صدور پیش‌فاکتور، قیمت همکاری و ارسال به سراسر کشور."
+    />
+    <meta property="og:title" content="MEDUSA GAME | مدوسا گیم — پخش عمده لوازم جانبی گیمینگ و کامپیوتر" />
+    <meta
+      property="og:description"
+      content="پخش مستقیم لوازم جانبی گیمینگ، دسته بازی، موس، کیبورد، هدست و کابل در بازار لباف تهران با سیستم سبد خرید و صدور پیش‌فاکتور فوری."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('medusa_game_theme_v1');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+            root.classList.remove('light');
+          } else {
+            root.classList.remove('dark');
+            root.classList.add('light');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[var(--background)] text-[var(--text-primary)] antialiased selection:bg-[var(--primary)]/25 selection:text-[var(--text-primary)]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

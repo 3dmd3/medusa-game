@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* Day Mode Palette */
+  :root {
+    --bg-primary: #F4F6FB;
+    --bg-secondary: #ECEFF8;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #FFFFFF;
+    --accent-blue: #2563EB;
+    --accent-purple: #7C3AED;
+    --accent-cyan: #0891B2;
+    --border-subtle: rgba(20, 25, 45, 0.09);
+
+    --background: var(--bg-primary);
+    --surface: var(--bg-surface);
+    --surface-elevated: var(--bg-elevated);
+    --surface-muted: var(--bg-secondary);
+    --border: #E2E6F2;
+    --text-primary: #141824;
+    --text-secondary: #646D82;
+    --primary: var(--accent-blue);
+    --secondary: var(--accent-purple);
+    --color-success: #16A34A;
+    --color-danger: #DC2626;
+    --surface-shadow: 0 4px 20px -4px rgba(20, 25, 45, 0.06);
+
+    /* Day Mode Frosted Glass Tokens */
+    --glass-bg: rgba(255, 255, 255, 0.74);
+    --glass-bg-strong: rgba(255, 255, 255, 0.88);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.58);
+    --glass-border: rgba(210, 217, 236, 0.85);
+    --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.96);
+    --glass-shadow: 0 10px 30px -10px rgba(20, 25, 45, 0.08);
+  }
+
+  /* Night Mode Palette (Aligned with Medusa Logo Core & Neon Traces) */
+  html.dark {
+    --bg-primary: #080A12;
+    --bg-secondary: #0E111D;
+    --bg-surface: #121523;
+    --bg-elevated: #181D30;
+    --accent-blue: #3B82F6;
+    --accent-purple: #9333EA;
+    --accent-cyan: #22D3EE;
+    --border-subtle: rgba(165, 180, 252, 0.09);
+
+    --background: var(--bg-primary);
+    --surface: var(--bg-surface);
+    --surface-elevated: var(--bg-elevated);
+    --surface-muted: var(--bg-secondary);
+    --border: #1E2438;
+    --text-primary: #F4F7FF;
+    --text-secondary: #939BB2;
+    --primary: var(--accent-blue);
+    --secondary: #8B5CF6;
+    --color-success: #22C55E;
+    --color-danger: #EF4444;
+    --surface-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+
+    /* Night Mode Frosted Glass Tokens */
+    --glass-bg: rgba(16, 20, 34, 0.68);
+    --glass-bg-strong: rgba(16, 20, 34, 0.84);
+    --glass-bg-subtle: rgba(24, 29, 48, 0.54);
+    --glass-border: rgba(148, 163, 255, 0.11);
+    --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.65);
+  }
+
+  html {
+    font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    direction: rtl;
+    background-color: var(--background);
+    color: var(--text-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  body {
+    font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  box-shadow: var(--surface-shadow);
+}
+
+/* Harmonized Glassmorphism Panels */
+.glass-panel {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.glass-panel-strong {
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.glass-subtle {
+  background-color: var(--glass-bg-subtle);
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+
+/* Adaptive Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Formal Persian A4 Print Configuration */
+@page {
+  size: A4 portrait;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    direction: rtl !important;
+    font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-invoice-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}

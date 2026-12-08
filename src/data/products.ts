@@ -1,0 +1,660 @@
+import { Category, Product } from '../types';
+
+export const INITIAL_CATEGORIES: Category[] = [
+  {
+    id: 'cat-gamepad',
+    name: 'دسته بازی',
+    iconName: 'Gamepad2',
+    image:
+      'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=800&q=80',
+    description: 'دسته‌های بی‌سیم و سیمی پلی‌استیشن و کامپیوتر',
+  },
+  {
+    id: 'cat-mouse',
+    name: 'موس و موس‌پد',
+    iconName: 'Mouse',
+    image:
+      'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80',
+    description: 'موس‌های گیمینگ اپتیکال، بی‌سیم و پدهای حرفه‌ای',
+  },
+  {
+    id: 'cat-keyboard',
+    name: 'کیبورد',
+    iconName: 'Keyboard',
+    image:
+      'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=800&q=80',
+    description: 'کیبوردهای مکانیکال، ممبران و نورپردازی RGB',
+  },
+  {
+    id: 'cat-speaker',
+    name: 'اسپیکر کوچک',
+    iconName: 'Speaker',
+    image:
+      'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80',
+    description: 'اسپیکرهای رومیزی USB و اسپیکرهای پرتابل بلوتوثی',
+  },
+  {
+    id: 'cat-cable',
+    name: 'کابل و اتصالات',
+    iconName: 'Cable',
+    image:
+      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+    description: 'کابل‌های تصویر HDMI، شارژ سریع Type-C و USB',
+  },
+  {
+    id: 'cat-adapter',
+    name: 'تبدیل و رابط',
+    iconName: 'Usb',
+    image:
+      'https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=800&q=80',
+    description: 'هاب‌های چندپورت USB، تبدیل OTG و دانگل‌های بی‌سیم',
+  },
+  {
+    id: 'cat-headset',
+    name: 'هدست و هدفون',
+    iconName: 'Headphones',
+    image:
+      'https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=800&q=80',
+    description: 'هدست‌های گیمینگ میکروفون‌دار و هدفون‌های سیمی',
+  },
+  {
+    id: 'cat-pc-acc',
+    name: 'لوازم جانبی کامپیوتر',
+    iconName: 'Monitor',
+    image:
+      'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80',
+    description: 'فن خنک‌کننده، هاب رومیزی و تجهیزات جانبی سیستم',
+  },
+  {
+    id: 'cat-gaming-gear',
+    name: 'تجهیزات گیمینگ',
+    iconName: 'Cpu',
+    image:
+      'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
+    description: 'تجهیزات تخصصی میز گیمینگ و نورپردازی حرفه‌ای',
+  },
+  {
+    id: 'cat-console-acc',
+    name: 'لوازم جانبی کنسول',
+    iconName: 'Disc',
+    image:
+      'https://images.unsplash.com/photo-1486401899868-0e435ed85128?auto=format&fit=crop&w=800&q=80',
+    description: 'پایه شارژ دسته، کیف حمل و تجهیزات نگهداری کنسول',
+  },
+];
+
+export const INITIAL_PRODUCTS: Product[] = [
+  {
+    id: 1,
+    code: 'MG-GP-001',
+    name: 'دسته بازی PS5 دوال‌سنس (های‌کپی گرید A)',
+    englishName: 'PS5 DualSense Wireless Controller',
+    category: 'دسته بازی',
+    purchasePrice: 1850000,
+    price: 2150000,
+    stock: 36,
+    stockStatus: 'موجود',
+    minOrderQty: 1,
+    featured: true,
+    image:
+      'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=900&q=85',
+    description:
+      'دسته بازی بی‌سیم سازگار با پلی‌استیشن ۵ و کامپیوتر با تریگرهای حساس، تاچ‌پد فعال و باتری لیتیومی قابل شارژ (نمونه قابل ویرایش).',
+    specifications: [
+      { label: 'نوع اتصال', value: 'بی‌سیم بلوتوث ۵.۱ و کابل Type-C' },
+      { label: 'سازگاری', value: 'PS5 / PC / Android' },
+      { label: 'باتری', value: 'قابل شارژ داخلی با درگاه Type-C' },
+      { label: 'بسته‌بندی', value: 'جعبه پلمپ عمده (کارتن مادر ۲۰ عددی)' },
+    ],
+  },
+  {
+    id: 2,
+    code: 'MG-GP-002',
+    name: 'دسته بازی PS4 دوال‌شاک ۴ باسند و باکس',
+    englishName: 'PS4 DualShock 4 Wireless Controller',
+    category: 'دسته بازی',
+    purchasePrice: 780000,
+    price: 920000,
+    stock: 64,
+    stockStatus: 'موجود',
+    minOrderQty: 2,
+    featured: true,
+    image:
+      'https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=900&q=85',
+    description:
+      'دسته بازی پرطرفدار بازار لباف مناسب برای PS4 و کامپیوتر دارای موتور ویبره دوگانه، تاچ‌پد و جک ۳.۵ میلی‌متری هدفون.',
+    specifications: [
+      { label: 'نوع اتصال', value: 'بلوتوث بی‌سیم + پورت Micro-USB' },
+      { label: 'امکانات', value: 'ویبره دوگانه، اسپیکر داخلی، لایت‌بار' },
+      { label: 'کیفیت آنالوگ', value: 'گرید A صنعتی با دوام بالا' },
+    ],
+  },
+  {
+    id: 3,
+    code: 'MG-MS-001',
+    name: 'موس گیمینگ RGB شش دکمه پرو',
+    englishName: 'RGB Pro 6-Button Gaming Mouse',
+    category: 'موس و موس‌پد',
+    purchasePrice: 290000,
+    price: 365000,
+    stock: 85,
+    stockStatus: 'موجود',
+    minOrderQty: 2,
+    featured: true,
+    image:
+      'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=85',
+    description:
+      'موس گیمینگ سیمی با کابل کنفی مقاوم، سنسور اپتیکال دقیق با تنظیم ۴ مرحله‌ای DPI و نورپردازی ۷ رنگ RGB.',
+    specifications: [
+      { label: 'محدوده دقت (DPI)', value: '۱۲۰۰ تا ۶۴۰۰ DPI قابل تنظیم' },
+      { label: 'نوع رابط', value: 'کابل بافته USB با فیلتر نویز' },
+      { label: 'تعداد کلیدها', value: '۶ کلید عملکردی و دکمه تغییر DPI' },
+    ],
+  },
+  {
+    id: 4,
+    code: 'MG-KB-001',
+    name: 'کیبورد مکانیکال گیمینگ ۶۰ درصد سوئیچ آبی',
+    englishName: 'Mechanical Gaming Keyboard RGB',
+    category: 'کیبورد',
+    purchasePrice: 1050000,
+    price: 1240000,
+    stock: 28,
+    stockStatus: 'موجود',
+    minOrderQty: 1,
+    featured: true,
+    image:
+      'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=900&q=85',
+    description:
+      'کیبورد مکانیکال کامپکت با نورپردازی چندحالته RGB، کلیدهای حکاکی لیزری، کابل جداشونده Type-C و تاخیر فوق‌کم.',
+    specifications: [
+      { label: 'نوع سوئیچ', value: 'مکانیکال آبی با عمر ۵۰ میلیون ضربه' },
+      { label: 'نورپردازی', value: '۱۸ افکت نوری RGB قابل تنظیم' },
+      { label: 'اتصال', value: 'کابل جداشونده Type-C به USB' },
+    ],
+  },
+  {
+    id: 5,
+    code: 'MG-SP-001',
+    name: 'اسپیکر رومیزی USB دو تکه گیمینگ',
+    englishName: 'USB Desktop Stereo Speaker',
+    category: 'اسپیکر کوچک',
+    purchasePrice: 360000,
+    price: 450000,
+    stock: 52,
+    stockStatus: 'موجود',
+    minOrderQty: 2,
+    featured: true,
+    image:
+      'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85',
+    description:
+      'اسپیکر دسکتاپ دو تکه جمع‌وجور با تغذیه USB و جک صدای ۳.۵ میلی‌متری، مناسب لپ‌تاپ و کیس گیمینگ با بیس متعادل.',
+    specifications: [
+      { label: 'توان خروجی', value: '۲ عدد بلندگوی ۳ وات واقعی (۶ وات RMS)' },
+      { label: 'اتصال', value: 'تغذیه USB + ورودی صوتی AUX 3.5mm' },
+      { label: 'کنترل صدا', value: 'ولوم چرخشی روی بدنه یا سیم' },
+    ],
+  },
+  {
+    id: 6,
+    code: 'MG-HS-001',
+    name: 'هدست گیمینگ دورگوشی میکروفون‌دار Surround',
+    englishName: 'Surround RGB Gaming Headset',
+    category: 'هدست و هدفون',
+    purchasePrice: 690000,
+    price: 840000,
+    stock: 40,
+    stockStatus: 'موجود',
+    minOrderQty: 1,
+    featured: true,
+    image:
+      'https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=900&q=85',
+    description:
+      'هدست حرفه‌ای دارای گوشی‌های چرمی نرم، میکروفون چرخشی حذف نویز، درایور ۵۰ میلی‌متری و نورپردازی جانبی.',
+    specifications: [
+      { label: 'قطر درایور', value: '۵۰ میلی‌متر استریو با بیس تقویت‌شده' },
+      { label: 'رابط اتصال', value: 'جک ۳.۵ میلی‌متری + USB جهت نورپردازی' },
+      { label: 'سازگاری', value: 'PC / PS4 / PS5 / Xbox / موبایل' },
+    ],
+  },
+  {
+    id: 7,
+    code: 'MG-AD-001',
+    name: 'هاب USB 3.0 چهار پورت بدنه آلومینیومی',
+    englishName: '4-Port Aluminum USB 3.0 Hub',
+    category: 'تبدیل و رابط',
+    purchasePrice: 215000,
+    price: 275000,
+    stock: 95,
+    stockStatus: 'موجود',
+    minOrderQty: 3,
+    featured: true,
+    image:
+      'https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=900&q=85',
+    description:
+      'هاب تقسیم‌کننده پرسرعت USB 3.0 با ۴ پورت هم‌زمان، بدنه فلزی ضدخش و چیپ محافظت در برابر نوسان برق.',
+    specifications: [
+      { label: 'سرعت انتقال', value: 'تا ۵ گیگابیت بر ثانیه (USB 3.0)' },
+      { label: 'تعداد پورت', value: '۴ پورت خروجی USB-A' },
+      { label: 'جنس بدنه', value: 'آلیاژ آلومینیوم آنودایز شده' },
+    ],
+  },
+  {
+    id: 8,
+    code: 'MG-CB-001',
+    name: 'کابل HDMI 2.1 کنفی ۲ متری 4K/8K',
+    englishName: 'Braided HDMI 2.1 Ultra HD Cable',
+    category: 'کابل و اتصالات',
+    purchasePrice: 145000,
+    price: 195000,
+    stock: 120,
+    stockStatus: 'موجود',
+    minOrderQty: 5,
+    featured: true,
+    image:
+      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85',
+    description:
+      'کابل تصویر پرسرعت با روکش کنفی ضخیم و سوکت‌های روکش طلا، مناسب اتصال PS5، ایکس‌باکس و مانیتورهای گیمینگ.',
+    specifications: [
+      { label: 'طول کابل', value: '۲ متر روکش کنفی مقاوم' },
+      { label: 'پشتیبانی تصویر', value: '4K@120Hz و 8K@60Hz' },
+      { label: 'نوع سری', value: 'سوکت فلزی با روکش ضد اکسید' },
+    ],
+  },
+  {
+    id: 9,
+    code: 'MG-GP-003',
+    name: 'دسته بازی کامپیوتر USB شوک‌دار دوگانه',
+    englishName: 'Wired USB Dual-Vibration PC Gamepad',
+    category: 'دسته بازی',
+    purchasePrice: 240000,
+    price: 310000,
+    stock: 70,
+    stockStatus: 'موجود',
+    minOrderQty: 2,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1580327344181-c1163234e5a0?auto=format&fit=crop&w=900&q=85',
+    description:
+      'دسته بازی سیمی اقتصادی و پرفروش برای گیم‌نت‌ها و کامپیوترهای خانگی بدون نیاز به نصب درایور.',
+    specifications: [
+      { label: 'طول سیم', value: '۱.۸ متر استاندارد' },
+      { label: 'حالت اجرا', value: 'پشتیبانی از X-Input و DirectInput' },
+      { label: 'ویبره', value: 'دو موتور ویبره داخلی' },
+    ],
+  },
+  {
+    id: 10,
+    code: 'MG-GP-004',
+    name: 'دسته بازی بی‌سیم چندپلتفرمه با دانگل ۲.۴ گیگاهرتز',
+    englishName: '2.4GHz Multi-Platform Wireless Gamepad',
+    category: 'دسته بازی',
+    purchasePrice: 680000,
+    price: 830000,
+    stock: 30,
+    stockStatus: 'موجود',
+    minOrderQty: 1,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=900&q=85',
+    description:
+      'دسته بازی ارگونومیک بی‌سیم همراه با دانگل USB اختصاصی کم‌تاخیر مناسب کامپیوتر، اندروید تی‌وی و کنسول.',
+    specifications: [
+      { label: 'فرکانس بی‌سیم', value: '۲.۴ گیگاهرتز با برد ۱۰ متر' },
+      { label: 'باتری', value: '۶۰۰ میلی‌آمپر قابل شارژ' },
+      { label: 'تغذیه شارژ', value: 'کابل Type-C داخل جعبه' },
+    ],
+  },
+  {
+    id: 11,
+    code: 'MG-MS-002',
+    name: 'موس گیمینگ سیمی اپتیکال سبک',
+    englishName: 'Lightweight Wired Optical Mouse',
+    category: 'موس و موس‌پد',
+    purchasePrice: 185000,
+    price: 245000,
+    stock: 90,
+    stockStatus: 'موجود',
+    minOrderQty: 2,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=900&q=85',
+    description:
+      'موس سیمی خوش‌دست و سبک با طراحی لانه‌زنبوری تهویه‌دار، مناسب استفاده طولانی‌مدت در بازی‌های شوتر.',
+    specifications: [
+      { label: 'وزن خالص', value: '۶۸ گرم فوق سبک' },
+      { label: 'حداکثر DPI', value: '۴۸۰۰ DPI' },
+      { label: 'عمر کلید', value: '۱۰ میلیون کلیک' },
+    ],
+  },
+  {
+    id: 12,
+    code: 'MG-MS-003',
+    name: 'موس بی‌سیم سایلنت قابل شارژ دوحالته',
+    englishName: 'Dual-Mode Silent Wireless Mouse',
+    category: 'موس و موس‌پد',
+    purchasePrice: 310000,
+    price: 390000,
+    stock: 46,
+    stockStatus: 'موجود',
+    minOrderQty: 2,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1586349906319-48d20e9d17e5?auto=format&fit=crop&w=900&q=85',
+    description:
+      'موس بی‌سیم شارژی بدون صدای کلیک با پشتیبانی هم‌زمان از دانگل USB و بلوتوث، مناسب لپ‌تاپ و کاربری روزمره.',
+    specifications: [
+      { label: 'اتصال', value: 'بلوتوث ۵.۰ + دانگل ۲.۴ گیگاهرتز' },
+      { label: 'کلیک', value: 'سایلنت (بی‌صدا)' },
+      { label: 'باتری', value: 'داخلی قابل شارژ با پورت Type-C' },
+    ],
+  },
+  {
+    id: 13,
+    code: 'MG-KB-002',
+    name: 'کیبورد گیمینگ تمام‌صفحه بک‌لایت RGB',
+    englishName: 'Full-Size Backlit Gaming Keyboard',
+    category: 'کیبورد',
+    purchasePrice: 440000,
+    price: 540000,
+    stock: 42,
+    stockStatus: 'موجود',
+    minOrderQty: 1,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85',
+    description:
+      'کیبورد فول‌سایز مقاوم در برابر پاشش آب با حروف فارسی و انگلیسی، نور زمینه رنگین‌کمانی و پایه تنظیم ارتفاع.',
+    specifications: [
+      { label: 'چیدمان حروف', value: 'فارسی و انگلیسی (۱۰۴ کلید)' },
+      { label: 'نورپردازی', value: 'بک‌لایت RGB با کلید خاموش/روشن' },
+      { label: 'مقاومت', value: 'طراحی مقاوم در برابر نفوذ قطرات آب' },
+    ],
+  },
+  {
+    id: 14,
+    code: 'MG-SP-002',
+    name: 'اسپیکر کوچک بلوتوثی فلزی قابل حمل',
+    englishName: 'Portable Mini Bluetooth Speaker',
+    category: 'اسپیکر کوچک',
+    purchasePrice: 280000,
+    price: 355000,
+    stock: 58,
+    stockStatus: 'موجود',
+    minOrderQty: 2,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=900&q=85',
+    description:
+      'اسپیکر جیبی با صدای شفاف، بدنه فلزی مستحکم و پشتیبانی از بلوتوث، رم میکرو SD و کابل شارژ سریع.',
+    specifications: [
+      { label: 'نسخه بلوتوث', value: '۵.۳ با برد ۱۰ متر' },
+      { label: 'پخش جانبی', value: 'درگاه کارت حافظه TF و رادیو' },
+      { label: 'نگهداری شارژ', value: 'تا ۶ ساعت پخش مداوم' },
+    ],
+  },
+  {
+    id: 15,
+    code: 'MG-SP-003',
+    name: 'ساندبار اسپیکر دسکتاپ نورپردازی RGB',
+    englishName: 'RGB Desktop Soundbar Speaker',
+    category: 'اسپیکر کوچک',
+    purchasePrice: 510000,
+    price: 635000,
+    stock: 22,
+    stockStatus: 'موجود',
+    minOrderQty: 1,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1558089687-f282ffcbc126?auto=format&fit=crop&w=900&q=85',
+    description:
+      'ساندبار رومیزی مناسب زیر مانیتور گیمینگ با دو حالت اتصال بلوتوث و کابل AUX، ولوم بزرگ چرخشی و نوار نوری RGB.',
+    specifications: [
+      { label: 'حالت اتصال', value: 'سیمی AUX + بلوتوث ۵.۰' },
+      { label: 'تغذیه', value: 'پورت USB کامپیوتر یا آداپتور ۵ ولت' },
+      { label: 'ابعاد', value: '۳۸۰ × ۶۵ × ۶۵ میلی‌متر' },
+    ],
+  },
+  {
+    id: 16,
+    code: 'MG-HS-002',
+    name: 'هدفون سیمی داخل گوش با میکروفون گیمینگ',
+    englishName: 'Wired In-Ear Gaming Earphones',
+    category: 'هدست و هدفون',
+    purchasePrice: 165000,
+    price: 220000,
+    stock: 110,
+    stockStatus: 'موجود',
+    minOrderQty: 3,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85',
+    description:
+      'هندزفری سیمی با سری سیلیکونی ضدلغزش و میکروفون جداشونده مناسب موبایل گیمینگ، کال‌آف‌دیوتی موبایل و مکالمه.',
+    specifications: [
+      { label: 'نوع جک', value: '۳.۵ میلی‌متری زاویه‌دار L شکل' },
+      { label: 'میکروفون', value: 'دوگانه (روی سیم + بازوی جداشونده)' },
+      { label: 'طول کابل', value: '۱.۲ متر مقاوم در برابر گره‌خوردگی' },
+    ],
+  },
+  {
+    id: 17,
+    code: 'MG-MP-001',
+    name: 'ماوس‌پد گیمینگ XL دور دوخت طرح تاریک',
+    englishName: 'Extended Stitched Gaming Mousepad XL',
+    category: 'موس و موس‌پد',
+    purchasePrice: 155000,
+    price: 210000,
+    stock: 75,
+    stockStatus: 'موجود',
+    minOrderQty: 3,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?auto=format&fit=crop&w=900&q=85',
+    description:
+      'ماوس‌پد بزرگ زیر کیبورد و موس با بافت اسپید روان، کف لاستیکی ضدلغزش و لبه‌های دوخت‌شده مقاوم.',
+    specifications: [
+      { label: 'ابعاد', value: '۸۰ × ۳۰ سانتی‌متر (ضخامت ۳ میلی‌متر)' },
+      { label: 'جنس رویه', value: 'پارچه میکروفایبر با بافت دقیق' },
+      { label: 'لبه', value: 'دور دوخت کامل ضد ریش‌ریش شدن' },
+    ],
+  },
+  {
+    id: 18,
+    code: 'MG-CB-002',
+    name: 'کابل Type-C به Type-C فست شارژ ۱۰۰ وات',
+    englishName: '100W PD Fast Charge Type-C Cable',
+    category: 'کابل و اتصالات',
+    purchasePrice: 120000,
+    price: 165000,
+    stock: 140,
+    stockStatus: 'موجود',
+    minOrderQty: 5,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=85',
+    description:
+      'کابل فست شارژ و انتقال داده پرقدرت دارای چیپ هوشمند E-Marker مناسب لپ‌تاپ، تبلت، دسته بازی و گوشی‌های جدید.',
+    specifications: [
+      { label: 'توان پشتیبانی', value: 'تا ۱۰۰ وات (۲۰ ولت / ۵ آمپر)' },
+      { label: 'طول کابل', value: '۱.۵ متر روکش نایلون بافته' },
+      { label: 'سرعت دیتا', value: '۴۸۰ مگابیت بر ثانیه' },
+    ],
+  },
+  {
+    id: 19,
+    code: 'MG-CB-003',
+    name: 'کابل شارژ سریع USB-A به Type-C سوپر فست',
+    englishName: '6A Super Fast Charge USB-C Cable',
+    category: 'کابل و اتصالات',
+    purchasePrice: 85000,
+    price: 125000,
+    stock: 160,
+    stockStatus: 'موجود',
+    minOrderQty: 5,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=900&q=85',
+    description:
+      'کابل شارژ پرمصرف ۶ آمپر مناسب شارژ سریع گوشی و دسته کنسول با سوکت تقویت‌شده مقاوم در برابر خمیدگی.',
+    specifications: [
+      { label: 'شدت جریان', value: 'پشتیبانی تا ۶ آمپر' },
+      { label: 'طول', value: '۱ متر استاندارد' },
+      { label: 'جنس روکش', value: 'PVC فشرده و منعطف' },
+    ],
+  },
+  {
+    id: 20,
+    code: 'MG-CB-004',
+    name: 'کابل افزایش طول USB 3.0 پرینتر و دانگل',
+    englishName: 'USB 3.0 Extension Shielded Cable',
+    category: 'کابل و اتصالات',
+    purchasePrice: 95000,
+    price: 135000,
+    stock: 80,
+    stockStatus: 'موجود',
+    minOrderQty: 5,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=900&q=85',
+    description:
+      'کابل اکستنشن نری به مادگی USB با شیلد محافظ نویز مناسب افزایش برد دانگل موس، کیبورد، مودم و فلش.',
+    specifications: [
+      { label: 'استاندارد', value: 'USB 3.0 پرسرعت' },
+      { label: 'طول کابل', value: '۱.۵ متر' },
+      { label: 'کاربرد', value: 'افزایش طول پورت کیس تا روی میز' },
+    ],
+  },
+  {
+    id: 21,
+    code: 'MG-AD-002',
+    name: 'تبدیل OTG تایپ‌سی به USB فلزی جمع‌وجور',
+    englishName: 'Compact Metal Type-C to USB OTG Adapter',
+    category: 'تبدیل و رابط',
+    purchasePrice: 48000,
+    price: 75000,
+    stock: 200,
+    stockStatus: 'موجود',
+    minOrderQty: 10,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=900&q=85',
+    description:
+      'مبدل مینیاتوری جهت اتصال فلش مموری، موس، کیبورد و دسته بازی به گوشی‌های دارای درگاه Type-C و لپ‌تاپ‌های جدید.',
+    specifications: [
+      { label: 'ورودی / خروجی', value: 'Type-C نری به USB-A مادگی' },
+      { label: 'بدنه', value: 'فلزی سبک با بند آویز' },
+      { label: 'سرعت انتقال', value: 'USB 3.0 با پشتیبانی از OTG' },
+    ],
+  },
+  {
+    id: 22,
+    code: 'MG-AD-003',
+    name: 'دانگل بلوتوث USB نسخه ۵.۳ برد بلند',
+    englishName: 'Bluetooth 5.3 USB Nano Dongle',
+    category: 'تبدیل و رابط',
+    purchasePrice: 135000,
+    price: 185000,
+    stock: 65,
+    stockStatus: 'موجود',
+    minOrderQty: 3,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=900&q=85',
+    description:
+      'دانگل بلوتوث نسل جدید برای اتصال بی‌سیم دسته بازی، هدفون و اسپیکر به کامپیوتر رومیزی بدون نیاز به درایور در ویندوز ۱۰ و ۱۱.',
+    specifications: [
+      { label: 'نسخه بلوتوث', value: '۵.۳ کم‌مصرف (Low Energy)' },
+      { label: 'برد مفید', value: 'تا ۲۰ متر در فضای باز' },
+      { label: 'پشتیبانی سیستم', value: 'Windows 8.1 / 10 / 11 (Plug & Play)' },
+    ],
+  },
+  {
+    id: 23,
+    code: 'MG-PC-001',
+    name: 'دانگل وای‌فای USB دو بانده AC600 آنتن‌دار',
+    englishName: 'Dual-Band AC600 USB Wi-Fi Adapter',
+    category: 'لوازم جانبی کامپیوتر',
+    purchasePrice: 235000,
+    price: 295000,
+    stock: 0,
+    stockStatus: 'ناموجود',
+    minOrderQty: 2,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=85',
+    description:
+      'گیرنده وای‌فای دو بانده ۲.۴ و ۵ گیگاهرتز با آنتن تقویت‌کننده سیگنال، ایده‌آل برای سیستم‌های گیمینگ فاقد کارت شبکه بی‌سیم.',
+    specifications: [
+      { label: 'باند فرکانسی', value: '۲.۴ گیگاهرتز و ۵ گیگاهرتز' },
+      { label: 'سرعت اسمی', value: '۶۰۰ مگابیت بر ثانیه' },
+      { label: 'آنتن', value: 'آنتن خارجی چرخشی ۲dBi' },
+    ],
+  },
+  {
+    id: 24,
+    code: 'MG-PC-002',
+    name: 'فن USB رومیزی و خنک‌کننده فلزی کم‌صدا',
+    englishName: 'Portable Metal USB Desk Cooling Fan',
+    category: 'لوازم جانبی کامپیوتر',
+    purchasePrice: 170000,
+    price: 230000,
+    stock: 44,
+    stockStatus: 'موجود',
+    minOrderQty: 2,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=85',
+    description:
+      'فن کوچک فلزی قابل اتصال به پورت USB کامپیوتر، لپ‌تاپ و پاوربانک با قابلیت تنظیم زاویه ۳۶۰ درجه و موتور کم‌صدا.',
+    specifications: [
+      { label: 'قطر پره', value: '۱۴ سانتی‌متر با توری محافظ فلزی' },
+      { label: 'منبع تغذیه', value: 'کابل USB متصل به طول ۱.۱ متر' },
+      { label: 'سطح صدا', value: 'کم‌صدا مناسب محیط کار و گیم' },
+    ],
+  },
+  {
+    id: 25,
+    code: 'MG-CN-001',
+    name: 'پایه شارژ دوتایی دسته PS5 دارای نشانگر LED',
+    englishName: 'Dual Charging Dock Station for PS5',
+    category: 'لوازم جانبی کنسول',
+    purchasePrice: 460000,
+    price: 580000,
+    stock: 26,
+    stockStatus: 'موجود',
+    minOrderQty: 1,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1486401899868-0e435ed85128?auto=format&fit=crop&w=900&q=85',
+    description:
+      'استند شارژ هم‌زمان دو دسته دوال‌سنس با چیپ قطع خودکار شارژ پس از تکمیل ظرفیت و نور نشانگر وضعیت.',
+    specifications: [
+      { label: 'ظرفیت شارژ', value: '۲ دسته هم‌زمان' },
+      { label: 'زمان شارژ کامل', value: 'حدود ۲.۵ تا ۳ ساعت' },
+      { label: 'ورودی برق', value: 'پورت Type-C پرسرعت' },
+    ],
+  },
+  {
+    id: 26,
+    code: 'MG-GG-001',
+    name: 'پایه نگهدارنده هدست گیمینگ مجهز به هاب USB',
+    englishName: 'RGB Gaming Headset Stand with USB Hub',
+    category: 'تجهیزات گیمینگ',
+    purchasePrice: 390000,
+    price: 495000,
+    stock: 19,
+    stockStatus: 'موجود',
+    minOrderQty: 1,
+    featured: false,
+    image:
+      'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85',
+    description:
+      'استند رومیزی هدست گیمینگ با کفی سنگین ضدلغزش، ۲ پورت USB جانبی و نوار نورپردازی تغییر رنگ لمسی.',
+    specifications: [
+      { label: 'پورت‌های جانبی', value: '۲ عدد USB 2.0 برای فلش و دانگل' },
+      { label: 'نورپردازی', value: 'RGB با کلید لمسی روی پایه' },
+      { label: 'ارتفاع', value: '۲۷ سانتی‌متر استاندارد' },
+    ],
+  },
+];
