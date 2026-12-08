@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Cable,
   Cpu,
@@ -18,6 +18,7 @@ interface ProductImageProps {
   category?: string;
   className?: string;
   fit?: 'cover' | 'contain';
+  eager?: boolean;
 }
 
 function getFallbackIcon(category = '') {
@@ -40,13 +41,25 @@ export const ProductImage: React.FC<ProductImageProps> = ({
   category = '',
   className = '',
   fit = 'cover',
+  eager = false,
 }) => {
-  const [hasError, setHasError] = useState(!src);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+
+  const hasError = !src || failedSrc === src;
+  const isLoaded = Boolean(src) && loadedSrc === src;
 
   useEffect(() => {
-    setHasError(!src);
-    setIsLoaded(false);
+    const img = imgRef.current;
+    if (!src || !img) return;
+    if (img.complete) {
+      if (img.naturalWidth > 0) {
+        setLoadedSrc(src);
+      } else {
+        setFailedSrc(src);
+      }
+    }
   }, [src]);
 
   const FallbackIcon = getFallbackIcon(category);
@@ -83,12 +96,14 @@ export const ProductImage: React.FC<ProductImageProps> = ({
         <div className="absolute inset-0 animate-pulse bg-[var(--surface-muted)]" />
       )}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
         referrerPolicy="no-referrer"
-        onLoad={() => setIsLoaded(true)}
-        onError={() => setHasError(true)}
+        onLoad={() => setLoadedSrc(src)}
+        onError={() => setFailedSrc(src)}
         className={`h-full w-full transition-all duration-300 ${
           fit === 'contain' ? 'object-contain p-3' : 'object-cover'
         } ${isLoaded ? 'opacity-100' : 'opacity-0'}`}

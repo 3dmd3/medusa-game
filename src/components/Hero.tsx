@@ -194,16 +194,31 @@ export const Hero: React.FC<HeroProps> = ({
 
               {/* Main Spotlight Slide Image */}
               <div
-                key={`hero-img-${currentHeroProduct.id}`}
                 onClick={() => onSelectProduct(currentHeroProduct)}
-                className="medusa-slide-fade relative z-10 mt-4 cursor-pointer overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--surface-muted)]/75"
+                className="group relative z-10 mt-4 aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--surface-muted)]/75"
               >
-                <ProductImage
-                  src={currentHeroProduct.image}
-                  alt={currentHeroProduct.name}
-                  category={currentHeroProduct.category}
-                  className="aspect-[16/10] w-full transition-transform duration-300 hover:scale-[1.03]"
-                />
+                {spotlightPool.map((item, idx) => {
+                  const isActive = idx === activeIndex;
+                  return (
+                    <div
+                      key={item.id}
+                      aria-hidden={!isActive}
+                      className={`absolute inset-0 transition-all duration-500 ease-out ${
+                        isActive
+                          ? 'z-10 opacity-100 scale-100'
+                          : 'z-0 opacity-0 scale-[1.02] pointer-events-none'
+                      }`}
+                    >
+                      <ProductImage
+                        src={item.image}
+                        alt={item.name}
+                        category={item.category}
+                        eager
+                        className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  );
+                })}
               </div>
 
               {/* Product Spotlight Details */}
@@ -277,6 +292,7 @@ export const Hero: React.FC<HeroProps> = ({
                         src={item.image}
                         alt={item.name}
                         category={item.category}
+                        eager
                         className="h-14 w-full md:h-9 md:w-9 shrink-0 rounded-lg"
                       />
                       <span className="hidden md:block min-w-0">

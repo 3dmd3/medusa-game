@@ -65,7 +65,7 @@ git push -u origin main
    - **Framework preset**: `Vite`
    - **Build command**: `npm run build`
    - **Build output directory**: `dist`
-4. فایل `public/_redirects` از قبل با محتوای `/* /index.html 200` در پروژه قرار دارد و مسیریابی SPA به صورت خودکار پشتیبانی می‌شود.
+4. نیازی به فایل `public/_redirects` (مانند `/* /index.html 200`) نیست؛ Cloudflare Pages در نبود `404.html` به صورت خودکار مسیریابی SPA را روی `index.html` هندل می‌کند و از خطای حلقه بی‌نهایت (`100324`) جلوگیری می‌شود.
 
 ---
 
